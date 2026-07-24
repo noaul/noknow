@@ -1,110 +1,195 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN">
 <head>
-	<title>Location Guard</title>
-	<meta charset="utf-8">
-
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"/>
-
-	<link rel="stylesheet" href="css/jquery.mobile-1.4.5.min.css">
-	<link rel="stylesheet" href="css/leaflet.css">
-	<link rel="stylesheet" href="css/leaflet-geocoder-mapzen.css">
-	<link rel="stylesheet" href="css/options.css">
-
-	<script src="js/common.js"></script>
-	<script src="js/common-gui.js"></script>
-	<script src="js/gui/options.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>位置隐私卫士设置</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="options.css">
 </head>
-<body class="ui-alt-icon ui-nodisc-icon">
-	<div data-role="page" id="options" data-title="Location Guard" class="page">
-		<div data-role="header">
-			<a href="#left-panel" class="ui-btn ui-btn-icon-notext ui-icon-bars"></a>
-			<h1>Options</h1>
-		</div>
+<body>
+  <header class="top-bar">
+    <div class="top-inner">
+      <div class="brand">
+        <img src="assets/icon-32.png" alt="">
+        <div>
+          <h1>位置隐私卫士</h1>
+          <p>本地定位隐私设置</p>
+        </div>
+      </div>
+      <div id="save-status" class="save-status" role="status">设置已保存</div>
+    </div>
+  </header>
 
-		<div role="main" class="ui-content">
-			Default level:
-			<select id="defaultLevel">
-				<option value="fixed">Use fixed location</option>
-				<option value="high">High</option>
-				<option value="medium" selected>Medium</option>
-				<option value="low">Low</option>
-				<option value="real">Use real location</option>
-			</select>
-			<div data-role="controlgroup">
-				<label><input id="paused" type="checkbox">Pause</label>
-				<label><input id="hideIcon" type="checkbox">Hide icon</label>
-				<label><input id="updateAccuracy" type="checkbox">Update accuracy<p class="small-font no-space">adapts the reported accuracy to the amount of added noise</p></label>
-			</div>
-			<div data-role="controlgroup">
-				<button class="ui-btn" id='deleteCache'>Delete fake location cache</button>
-				<button class="ui-btn" id='restoreDefaults'>Restore default options</button>
-			</div>
-			<div data-role="controlgroup">
-				<button class="ui-btn showFAQ" faq="general">What is Location Guard?</button>
-				<button class="ui-btn reportIssue" faq="general">Report an issue</button>
-			</div>
-		</div>
-	</div><!-- /page -->
+  <div class="settings-layout">
+    <nav class="side-nav" aria-label="设置分类">
+      <button class="is-active" type="button" data-section="general">
+        <img src="icons/settings.svg" alt=""><span>常规</span>
+      </button>
+      <button type="button" data-section="fixed">
+        <img src="icons/map-pin.svg" alt=""><span>固定位置</span>
+      </button>
+      <button type="button" data-section="sites">
+        <img src="icons/shield-check.svg" alt=""><span>站点规则</span>
+      </button>
+      <button type="button" data-section="data">
+        <img src="icons/info.svg" alt=""><span>数据与许可</span>
+      </button>
+    </nav>
 
-	<div data-role="page" id="levels" data-title="Location Guard" class="page">
-		<div data-role="header">
-			<a href="#left-panel" class="flat-btn ui-btn ui-btn-icon-notext ui-icon-bars"></a>
-			<h1>Privacy Levels</h1>
-		</div>
+    <main class="settings-content">
+      <section id="general" class="settings-section">
+        <header class="section-title">
+          <h2>常规设置</h2>
+          <p>决定没有独立规则的网站如何处理定位请求。</p>
+        </header>
 
-		<div role="main" class="ui-content no-space">
-			<div id="activeLevel" data-role="navbar">
-				<ul>
-					<li><a level="low" href="#">Low</a></li>
-					<li><a level="medium" href="#" class="ui-btn-active">Medium</a></li>
-					<li><a level="high" href="#">High</a></li>
-				</ul>
-			</div>
-			<div class="ui-bar">
-				<div class="no-space">
-					<p style="float: left" class="no-space">Protection: <b><span id="radius"></span> m</b></p>
-					<p style="float: right" class="no-space">Accuracy: <b><span id="accuracy"></span> m</b></p>
-					<p style="clear: both"></p>
-				</div>
-				<div id="setRadius" class="slider"></div>
+        <div class="setting-row prominent-row">
+          <div>
+            <strong>启用位置保护</strong>
+            <p>暂停后，所有网站都将使用浏览器真实定位。</p>
+          </div>
+          <label class="switch">
+            <input id="enabled" type="checkbox">
+            <span></span>
+          </label>
+        </div>
 
-				<div class="no-space">Cache location for: <b><span id="cacheTime"></span></b></div>
-				<div id="setCacheTime" class="slider"></div>
-			</div>
+        <div class="setting-block">
+          <label class="block-label">默认定位模式</label>
+          <div id="default-mode" class="mode-control" role="radiogroup" aria-label="默认定位模式">
+            <button type="button" data-mode="fuzzy" role="radio"><img src="icons/shield-check.svg" alt=""><span>模糊位置</span></button>
+            <button type="button" data-mode="fixed" role="radio"><img src="icons/map-pin.svg" alt=""><span>固定位置</span></button>
+            <button type="button" data-mode="real" role="radio"><img src="icons/crosshair.svg" alt=""><span>真实位置</span></button>
+            <button type="button" data-mode="deny" role="radio"><img src="icons/ban.svg" alt=""><span>拒绝定位</span></button>
+          </div>
+        </div>
 
-			<div id="levelMap" class="flex"></div>
-		</div>
-	</div><!-- /page -->
+        <div class="setting-row">
+          <div>
+            <label for="default-radius"><strong>默认保护半径</strong></label>
+            <p>模糊位置与真实位置之间的隐私范围。</p>
+          </div>
+          <div class="range-control">
+            <output id="default-radius-value" for="default-radius">500 米</output>
+            <input id="default-radius" type="range" min="100" max="5000" step="100">
+          </div>
+        </div>
 
-	<div data-role="page" id="fixedPos" data-title="Location Guard" class="page">
-		<div data-role="header">
-			<a href="#left-panel" class="flat-btn ui-btn ui-btn-icon-notext ui-icon-bars"></a>
-			<h1>Fixed Location</h1>
-		</div>
+        <div class="setting-row">
+          <div>
+            <label for="cache-minutes"><strong>假位置缓存时间</strong></label>
+            <p>在缓存期内复用同一偏移，降低重复采样推断风险。</p>
+          </div>
+          <select id="cache-minutes">
+            <option value="0">不缓存</option>
+            <option value="10">10 分钟</option>
+            <option value="30">30 分钟</option>
+            <option value="60">1 小时</option>
+            <option value="240">4 小时</option>
+            <option value="1440">24 小时</option>
+          </select>
+        </div>
 
-		<div role="main" class="ui-content no-space">
-			<div id="fixedPosMap" class="flex"></div>
+        <div class="setting-row">
+          <div>
+            <strong>清除假位置缓存</strong>
+            <p>下次定位请求将重新生成随机偏移。</p>
+          </div>
+          <button id="clear-cache" class="secondary-button" type="button">
+            <img src="icons/rotate-ccw.svg" alt="">立即清除
+          </button>
+        </div>
+      </section>
 
-			<div data-role="controlgroup" class="no-space">
-				<label>
-					<input id="fixedPosNoAPI" type="checkbox">Fixed location disables geolocation
-					<p class="small-font no-space"><b>warning: </b> this also disables the permission dialog</p>
-				</label>
-				<button class="ui-btn showFAQ" faq="fixed">What is a "fixed location"?</button>
-			</div>
-		</div>
-	</div><!-- /page -->
+      <section id="fixed" class="settings-section" hidden>
+        <header class="section-title">
+          <h2>固定位置</h2>
+          <p>固定模式不会读取真实定位，只返回这里保存的坐标。</p>
+        </header>
 
-	<div data-role="panel" id="left-panel" data-position="left" data-display="overlay" data-theme="a">
-		<ul data-role="listview">
-			<li data-icon="none" class="menu-title" data-theme="b">Location Guard</li>
-			<li data-icon="gear"><a href="#options">Options</a></li>
-			<li data-icon="eye"><a href="#levels">Privacy Levels</a></li>
-			<li data-icon="location"><a href="#fixedPos">Fixed Location</a></li>
-			<li data-icon="info"><a href="faq.html#general">FAQ</a></li>
-			<li data-icon="navigation"><a href="demo.html">Demo</a></li>
-		</ul>
-	</div><!-- /panel -->
+        <div class="map-block">
+          <div class="map-heading">
+            <span class="block-label">地图选点</span>
+            <output id="map-coordinate">0.000000, 0.000000</output>
+          </div>
+          <div id="fixed-map" class="offline-map" role="application" aria-label="固定位置地图"></div>
+          <p class="map-credit">底图：Natural Earth（本地）</p>
+        </div>
+
+        <div class="preset-block">
+          <span class="block-label">常用城市</span>
+          <div id="city-presets" class="preset-grid"></div>
+        </div>
+
+        <form id="fixed-form" class="coordinate-form">
+          <label>
+            <span>纬度</span>
+            <input id="latitude" type="number" min="-90" max="90" step="0.000001" required>
+          </label>
+          <label>
+            <span>经度</span>
+            <input id="longitude" type="number" min="-180" max="180" step="0.000001" required>
+          </label>
+          <label>
+            <span>精度（米）</span>
+            <input id="accuracy" type="number" min="1" max="10000" step="1" required>
+          </label>
+          <div class="form-actions">
+            <button id="use-current" class="secondary-button" type="button">
+              <img src="icons/crosshair.svg" alt="">读取当前位置
+            </button>
+            <button class="primary-button" type="submit">保存固定位置</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="sites" class="settings-section" hidden>
+        <header class="section-title">
+          <h2>站点规则</h2>
+          <p>独立规则优先于默认策略，可在插件弹窗中快速创建。</p>
+        </header>
+        <div id="site-empty" class="empty-state">
+          <img src="icons/shield-check.svg" alt="">
+          <strong>暂无独立规则</strong>
+          <span>在任意普通网页中打开插件即可设置。</span>
+        </div>
+        <div id="site-table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead><tr><th>网站</th><th>模式</th><th>保护半径</th><th><span class="sr-only">操作</span></th></tr></thead>
+            <tbody id="site-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="data" class="settings-section" hidden>
+        <header class="section-title">
+          <h2>数据与许可</h2>
+          <p>所有配置和假位置偏移均保存在当前浏览器本地。</p>
+        </header>
+
+        <div class="privacy-list">
+          <div><strong>不收集浏览历史</strong><span>没有统计 SDK 或远程配置服务。</span></div>
+          <div><strong>不查询出口 IP</strong><span>插件不会自动判断 VPN 所在城市。</span></div>
+          <div><strong>不连接地图服务</strong><span>选点底图随扩展安装，不请求在线地图瓦片。</span></div>
+          <div><strong>不保存真实坐标</strong><span>模糊模式只缓存随机偏移量。</span></div>
+        </div>
+
+        <div class="action-row">
+          <button id="export-settings" class="secondary-button" type="button"><img src="icons/download.svg" alt="">导出设置</button>
+          <button id="import-settings" class="secondary-button" type="button"><img src="icons/upload.svg" alt="">导入设置</button>
+          <input id="import-file" type="file" accept="application/json" hidden>
+          <button id="reset-settings" class="danger-button" type="button"><img src="icons/trash-2.svg" alt="">恢复初始设置</button>
+        </div>
+
+        <div class="license-note">
+          <strong>开源许可</strong>
+          <p>定位模糊机制参考 Location Guard，由 Kostas Chatzikokolakis 等研究者开发。本项目依照 MIT/X11 许可保留来源和许可声明。</p>
+          <a href="https://github.com/chatziko/location-guard" target="_blank" rel="noreferrer">查看原项目</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
 </body>
 </html>

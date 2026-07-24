@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>位置隐私卫士隐私政策</title>
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <header><div class="header-inner"><img src="icon-128.png" alt=""><strong>位置隐私卫士</strong></div></header>
+  <main>
+    <h1>隐私政策</h1>
+    <p class="updated">生效日期：2026 年 7 月 23 日</p>
+    <p class="lead">位置隐私卫士在你的浏览器本地处理定位和站点规则，不运营数据收集服务器。</p>
+
+    <h2>处理的数据</h2>
+    <p>当网站请求 Geolocation API 且你允许浏览器定位时，扩展会在本地处理浏览器返回的坐标，以执行模糊或真实模式。固定和拒绝模式不会调用真实定位。</p>
+    <p>扩展会在本地处理当前网站的域名，用于显示并应用你主动设置的站点规则。扩展还保存启用状态、保护半径、固定坐标、站点规则及随机偏移缓存。</p>
+
+    <h2>使用目的</h2>
+    <p>上述数据仅用于让你控制网站通过浏览器 Geolocation API 获得的位置。扩展不会将数据用于广告、画像、分析、信用评估或其他无关目的。</p>
+
+    <h2>存储与保留</h2>
+    <p>设置保存在当前浏览器的 <code>chrome.storage.local</code> 中。模糊模式只缓存随机南北/东西偏移和到期时间，不保存该模式读取的真实坐标。你可以在设置页清除缓存、恢复初始设置，卸载扩展也会移除扩展本地数据。</p>
+
+    <h2>传输与共享</h2>
+    <p>扩展不会把位置、访问域名、站点规则或设置发送给开发者或第三方，不包含统计 SDK、广告、远程配置或远程代码。离线地图底图随扩展安装，不请求在线地图服务。</p>
+
+    <h2>权限</h2>
+    <p><code>storage</code> 用于保存本地设置。HTTP/HTTPS 网站访问权限用于在网页请求定位前应用你的保护策略。扩展不会读取网页正文、表单、密码、Cookie 或网络请求内容。</p>
+
+    <h2>有限使用承诺</h2>
+    <p>The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy, including the Limited Use requirements.</p>
+
+    <h2>政策变更</h2>
+    <p>如果数据处理方式发生实质变化，本政策和扩展内说明会在更新发布前同步修改，并按适用规则取得用户同意。</p>
+
+    <h2>联系与支持</h2>
+    <p>问题、数据处理咨询或删除请求可通过 <a href="support.html">支持页面</a>以及 Chrome Web Store 商品页面的支持入口联系开发者。</p>
+  </main>
+  <footer>位置隐私卫士 · 本地定位隐私控制</footer>
+</body>
+</html>
